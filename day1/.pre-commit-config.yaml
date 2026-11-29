@@ -1,0 +1,45 @@
+# Pre-commit hooks: install once with `make setup` (or `make hooks`) inside the git repository.
+# Every tool runs through `uv run`, so the hooks use the exact versions locked in uv.lock.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+        exclude: ^(data/|uv\.lock$)  # the pinned PDFs and the lockfile are large by design
+
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+      - id: ruff-check
+        name: ruff lint
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy (type checking is mandatory)
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: bandit
+        name: bandit (security)
+        entry: uv run bandit -c pyproject.toml -q
+        language: system
+        types: [python]
+        exclude: ^tests/
+      - id: detect-secrets
+        name: detect-secrets
+        entry: uv run detect-secrets-hook --baseline .secrets.baseline
+        language: system
+        exclude: ^(data/|uv\.lock$|\.secrets\.baseline$)

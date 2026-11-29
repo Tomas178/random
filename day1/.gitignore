@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+.deepeval/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+chroma/
+*.docling.json
+doc_gaps.jsonl
+
+# Build artefacts: the Docling JSON and its manifests.
+# Share build/docling through the team channel, never through git.
+build/

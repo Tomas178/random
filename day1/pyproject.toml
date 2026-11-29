@@ -1,0 +1,105 @@
+[project]
+name = "week-12"
+version = "0.1.0"
+description = "Week 12 capstone: an agentic RAG assistant over 33 IBM z/OS 2.5 manuals, served through a console app and an MCP server"
+requires-python = ">=3.12"
+dependencies = [
+    "openai==3.55.0",
+    "pydantic==2.14.3",
+    "python-dotenv==1.2.4",
+    "pyyaml==6.0.3",
+    "jinja2==3.1.6",
+    "docling==2.150.1",
+    "pypdf==7.1.0",
+    "chromadb==1.5.9",
+    "fastembed==0.9.1",
+    "numpy==2.5.5",
+    "rank-bm25==0.2.2",
+    "langgraph==1.2.22",
+    "langchain-openai==1.8.1",
+    # MCP SDK v2: the server class is MCPServer (v1's FastMCP), the client is mcp.client.Client.
+    "mcp==2.3.0",
+    "langfuse==5.2.0",
+    "deepeval==4.3.4",
+    "pytest==9.2.0",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+# `uv sync` installs only the dependencies (tool.uv.package = false); pytest finds the package
+# through `pythonpath` below, and the scripts run from the repository root.
+[tool.setuptools.packages.find]
+include = ["assistant*"]
+
+[tool.setuptools.package-data]
+"assistant.corpus" = ["corpus.yaml"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# pytest-asyncio arrives with DeepEval; the MCP tests use asyncio.run(), so pin its default quietly.
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    # Third-party noise on Python 3.14 (DeepEval loads as a pytest plugin); our own warnings stay visible.
+    "ignore::DeprecationWarning:deepeval.*",
+    "ignore::DeprecationWarning:langsmith.*",
+    "ignore:'return' in a 'finally' block:SyntaxWarning",
+]
+
+# Dev tools: `uv sync` installs this group by default. Pinned like everything else, so every
+# member's formatter, type checker and hooks give identical results.
+[dependency-groups]
+dev = [
+    "bandit==1.9.4",
+    "detect-secrets==1.5.0",
+    "mypy==2.4.1",
+    "pre-commit==4.7.0",
+    "ruff==0.17.6",
+    "types-pyyaml==6.0.12.20261122",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["data", "build", "results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # the formatter wraps code; long strings (descriptions, messages) may stay long
+
+[tool.ruff.lint.isort]
+known-first-party = ["assistant"]
+
+# Type checking is mandatory: `make typecheck` (also a pre-commit hook) must pass before a PR merges.
+[tool.mypy]
+python_version = "3.12"
+files = ["assistant", "tests", "scripts", "cli.py", "mcp_server.py", "run_stages.py"]
+plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_unreachable = true
+strict_equality = true
+extra_checks = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["tests", "tests.*"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+
+[[tool.mypy.overrides]]
+module = ["transformers", "transformers.*", "torch", "torch.*"]  # Docling pulls them in; huge, and not ours
+follow_imports = "skip"
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "data", "build", "results"]

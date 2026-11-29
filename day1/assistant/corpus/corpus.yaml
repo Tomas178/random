@@ -1,0 +1,38 @@
+# The 33 pinned z/OS 2.5 manuals (docs/brief.md, "The corpus"), generated from the brief's table.
+# tier: the official starting point. Moving a manual to another tier needs an ADR with evidence.
+# sha256 and pages: what scripts/check_corpus.py verifies before anyone converts or indexes a PDF.
+zos_release: "2.5"
+manuals:
+  - {file: ikjp100_v2r5.pdf, tier: 1, pages: 124, title: "z/OS TSO/E Primer", sha256: d7e7979a9f07f9e1a1d1982fe295f881fe38b4802e973f9de0fa1f0a030634a2}
+  - {file: ikjb300_v2r5.pdf, tier: 1, pages: 90, title: "z/OS TSO/E General Information", sha256: 57d60a123e0a48b67f7fc142ef529c2237552a43cf3dda281159fa3dd985ddf8}
+  - {file: ikjc200_v2r5.pdf, tier: 1, pages: 240, title: "z/OS TSO/E User's Guide", sha256: 48b62d18ad4c2574df5cea4fbdec0fed5124162c70612602c7e54b9cd8c23b23}
+  - {file: ikjc500_v2r5.pdf, tier: 1, pages: 454, title: "z/OS TSO/E Command Reference", sha256: e39ebba55c0f4bc54cd64389107642ad3a8eae69d484c013d08936e85faa940e}
+  - {file: f54ug00_v2r5.pdf, tier: 1, pages: 224, title: "z/OS ISPF User's Guide Vol I", sha256: e4f2a82ecefb7a82c55ffe22a2a5abcb3320722614a6c59ab69193e302959ca1}
+  - {file: f54u200_v2r5.pdf, tier: 1, pages: 576, title: "z/OS ISPF User's Guide Vol II", sha256: 7b5f8fa315b6ea3ba06590b54ef3dc57a4133b68a58e6c4986314500b98f44e9}
+  - {file: f54rs00_v2r5.pdf, tier: 1, pages: 310, title: "z/OS ISPF Reference Summary", sha256: 2ea1c12cf5156b639397a37c6b306b7ee997c7f158cc6439413f49b5fb0b7302}
+  - {file: ieab600_v2r5.pdf, tier: 1, pages: 756, title: "z/OS MVS JCL Reference", sha256: 3c75ffa5b4643f78748f5340c1b853807f5f5906e79b9abf858b433bbcf17303}
+  - {file: isfa600_v2r5.pdf, tier: 1, pages: 558, title: "z/OS SDSF User's Guide", sha256: de3d9236ac062f77791ca29919523ced76616c435cc482b8c4c5983ab3662d8b}
+  - {file: ikjc300_v2r5.pdf, tier: 2, pages: 224, title: "z/OS TSO/E REXX User's Guide", sha256: b06e707f64e48183a99178652c71e683190c91f8003669a9d81a8fd8819d939d}
+  - {file: ikja300_v2r5.pdf, tier: 2, pages: 528, title: "z/OS TSO/E REXX Reference", sha256: 5cee8dbe91499b0bdb203a7dfc1725d992588931764ae5521f72e155dc1bdcb5}
+  - {file: ikjb800_v2r5.pdf, tier: 2, pages: 206, title: "z/OS TSO/E CLISTs", sha256: cc4a8f58e4a6ebbc2f2c6a7e23798527e0f923223d377aec4c78465083f2bd96}
+  - {file: f54em00_v2r5.pdf, tier: 2, pages: 488, title: "z/OS ISPF Edit and Edit Macros", sha256: a41340d835a86541ca720292bdfbae29cb05778eb57dc3c89c7f0cefd4edfc43}
+  - {file: ieag100_v2r5.pdf, tier: 2, pages: 992, title: "z/OS MVS System Commands", sha256: 1833db17d36f43714c3cd6c3c85cd9a92695b224c965428dafb657b574f33496}
+  - {file: hasa200_v2r5.pdf, tier: 2, pages: 1194, title: "z/OS JES2 Commands", sha256: da340d3ad0e8d38e8d24547d9a91812ee67578385f3af3767a85721a73dd15a5}
+  - {file: bpxa500_v2r5.pdf, tier: 2, pages: 1064, title: "z/OS UNIX System Services Command Reference", sha256: 84897f6f40796d9a6413cca5aa326ce35d118def12f9d179890e58173621e74e}
+  - {file: bpxb600_v2r5.pdf, tier: 2, pages: 304, title: "z/OS Using REXX and z/OS UNIX System Services", sha256: 6b9baa86e613b85db7f7e6166e2ab1791074f6e02c1ef22598c1d6c6e8c4515e}
+  - {file: gim3000_v2r5.pdf, tier: 3, pages: 284, title: "z/OS SMP/E User's Guide", sha256: 9772d034824950ea6cd709a76299d6c35c39cb8bdac9b00faded2bebc3e8e2cf}
+  - {file: gim1000_v2r5.pdf, tier: 3, pages: 618, title: "z/OS SMP/E Commands", sha256: 650635f9b7f1eb5dc8d75f170ae078233b7b106e7c9505e123bc7d5649b18992}
+  - {file: gim2000_v2r5.pdf, tier: 3, pages: 524, title: "z/OS SMP/E Reference", sha256: e3e1ba3ff16adfcc9e2b8f95dee3f9ac2ca860e2f0d5c256ba2f9a1354229382}
+  - {file: gima200_v2r5.pdf, tier: 3, pages: 316, title: "ServerPac: Using the Installation Dialog", sha256: d9eded9f48c25544ae20f512be4085e5732719531c853cc99ff5c8258d643da7}
+  - {file: f54pc00_v2r5.pdf, tier: 3, pages: 358, title: "z/OS ISPF Planning and Customizing", sha256: a0fd32709dad39968d030784f6cba167246d834ad9be20e5343dde05f1f491a7}
+  - {file: hasa300_v2r5.pdf, tier: 3, pages: 470, title: "z/OS JES2 Initialization and Tuning Guide", sha256: a2183d6b12d2cd6992f12dd6a7fe9ad7da8f953b5e506f9daf008663f5d6ec49}
+  - {file: ikja100_v2r5.pdf, tier: 3, pages: 182, title: "z/OS TSO/E Administration", sha256: 18787155f6c7e4e93636f42d11c0c842d8243744ed74a2cda5dc47637ec72d87}
+  - {file: ikjb400_v2r5.pdf, tier: 3, pages: 778, title: "z/OS TSO/E Customization", sha256: 3532ca6921ef4aa4e2dd525281128afdacfe10b889c4ae744ea679ea57245b2d}
+  - {file: ikjc400_v2r5.pdf, tier: 3, pages: 146, title: "z/OS TSO/E System Programming Command Reference", sha256: 0b8c4b555f282ede69a2ca001d25b7b149f2f0fe90c3bb673c22cca47fcdaf77}
+  - {file: f54sg00_v2r5.pdf, tier: 3, pages: 428, title: "z/OS ISPF Services Guide", sha256: 0baf22387912147f66ac2a5c24fa3fa9eb675bacda298c3179c2dac7bf631816}
+  - {file: ikjb600_v2r5.pdf, tier: 3, pages: 166, title: "z/OS TSO/E Programming Guide", sha256: 3cddd345ff8e9967a2e9bacc9e7e84148b7afe8336fb0bf68c4ac792d00a78aa}
+  - {file: ikjb700_v2r5.pdf, tier: 3, pages: 552, title: "z/OS TSO/E Programming Services", sha256: c3151bece87021f43112caa5a2f1d3fd3b892158ba8ea7f9e600a6d75d01ef3c}
+  - {file: ikjd200_v2r5.pdf, tier: 3, pages: 280, title: "z/OS TSO/E System Diagnosis: Data Areas", sha256: 710b9088b500a51ca57c58026a2997b26c5f7ab85d0d13127e5f0c186f4b51dc}
+  - {file: bpxa600_v2r5.pdf, tier: 3, pages: 306, title: "z/OS UNIX System Services Programming Tools", sha256: 9c6694f533785bc80c34cbfe1ec424e8eca480d8fc48af3a3d38369196f77e8d}
+  - {file: ikjm100_v2r5.pdf, tier: 3, pages: 1150, title: "z/OS TSO/E Messages", sha256: 526d4c3bddff2cd3f1e5bf842ba811a25ef68ba4497e07a1d233126f35116787}
+  - {file: f54mc00_v2r5.pdf, tier: 3, pages: 986, title: "z/OS ISPF Messages and Codes", sha256: e1d22c28bbc7856de95146df9b41b53a5cfb7731a4fbbb2afecd06a377f87747}
